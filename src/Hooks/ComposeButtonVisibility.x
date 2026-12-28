@@ -1,13 +1,10 @@
 #import "HookHelpers.h"
 #import "Navigation/BHTComposeButtonVisibility.h"
-#import "Navigation/BHTLiquidGlassDesign.h"
 @interface TFNFloatingActionButton : UIView @end
 
 %hook T1TabbedAppNavigationViewController
 - (CGRect)_t1_floatingActionButtonFrame {
-    CGRect native = %orig;
-    UIViewController* owner = (UIViewController*)self;
-    return owner.isViewLoaded ? BHTGlassDockAvoidedComposeFrame(native, BHTGlassDockAvoidanceFrame(owner.view)) : native;
+    return %orig;
 }
 - (void)_t1_setUpFloatingActionButton {
     %orig;

@@ -7,7 +7,6 @@
 #import "Login/BHTSecureWebSession.h"
 #import "Login/BHTWebSessionSecurity.h"
 #import "Sidebar/BHTSidebarNavigationUtility.h"
-#import "Navigation/BHTLiquidGlassDesign.h"
 
 #import <objc/runtime.h>
 
@@ -39,13 +38,6 @@ static NSNumber* FeatureSwitchOverrideValueForKey(NSString* key) {
         return nil;
     }
 
-    // Our glass dock replaces the controls on the verified entry/delegate
-    // pipeline; it does not request X's unrelated glass navigation rollout.
-    if ([key isEqualToString:@"ios_liquid_glass_redesign_enabled"] ||
-        [key isEqualToString:@"ios_liquid_glass_redesign_quick_composer_enabled"]) {
-        return BHTLiquidGlassNavigationOverride([BHTSettings boolForKey:@"liquid_glass_design"],
-            [BHTSettings boolForKey:@"classic_navigation"], BHTNativeLiquidGlassAvailable());
-    }
     // The new animated Home-logo host is not an UIImageView. While restoring
     // the bird, retain X's image-based title path instead of its X animation.
     if ([key isEqualToString:@"ios_home_timeline_logo_pull_to_refresh_enabled"]) {

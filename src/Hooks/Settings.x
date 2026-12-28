@@ -5,7 +5,6 @@
 
 #import "HookHelpers.h"
 #import "Settings/ModernSettingsPageViewController.h"
-#import "Navigation/BHTGlassNavigation.h"
 #import "Settings/BHTSettingsEntry.h"
 
 static UIFont* _Nonnull remapFont(UIFont* origFont) {

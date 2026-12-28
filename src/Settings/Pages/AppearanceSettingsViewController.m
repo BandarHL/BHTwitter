@@ -13,9 +13,7 @@
 #import "Headers/TWHeaders.h"
 #import "Settings/ModernSettingsCells.h"
 #import "Settings/Pages/PresetSettingsViewController.h"
-#import "Navigation/BHTLiquidGlassDesign.h"
 #import "Navigation/BHTComposeButtonVisibility.h"
-#import "Settings/Pages/BHTGlassOpacityViewController.h"
 
 @interface AppearanceSettingsViewController () <UIFontPickerViewControllerDelegate>
 @end
@@ -48,10 +46,6 @@
 }
 
 #pragma mark - Sub-page Navigation
-
-- (void)showGlassOpacity:(NSDictionary*)sender {
-    [self.navigationController pushViewController:[BHTGlassOpacityViewController new] animated:YES];
-}
 
 - (void)showThemeViewController:(NSDictionary*)sender {
     PresetSettingsViewController* themes =
@@ -176,15 +170,7 @@
 - (void)switchChanged:(UISwitch*)sender {
     [super switchChanged:sender];
     NSString* key = BHTSettingsKeyForSwitch(sender);
-    if ([key isEqualToString:@"liquid_glass_design"] || [key isEqualToString:@"classic_navigation"]) {
-        if (sender.isOn) {
-            NSString* other = [key isEqualToString:@"liquid_glass_design"] ? @"classic_navigation" : @"liquid_glass_design";
-            [NSUserDefaults.standardUserDefaults setBool:NO forKey:other];
-            [BHTSettings notePreferencesChanged];
-            [self updateVisibleToggles];
-        }
-        BHTRefreshLiquidGlassDesign();
-    } else if ([key isEqualToString:@"hide_compose_button"]) {
+    if ([key isEqualToString:@"hide_compose_button"]) {
         BHTRefreshComposeButtonVisibility();
     } else if ([key isEqualToString:@"tab_bar_theming"]) {
         dispatch_async(dispatch_get_main_queue(), ^{

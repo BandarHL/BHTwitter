@@ -1,7 +1,5 @@
 #import "Likes/BHTLikesTab.h"
 #import "Likes/BHTNativeLikesContract.h"
-#import "Navigation/BHTGlassNavigation.h"
-#import "Navigation/BHTLiquidGlassDesign.h"
 
 #import <AVFoundation/AVFoundation.h>
 #import <AVKit/AVKit.h>
@@ -177,7 +175,6 @@ static UIViewController* BHTFindController(UIViewController* root, Class wanted)
 }
 
 void BHTRefreshVisibleAppTabs(void) {
-    BHTRefreshGlassNavigation();
     Class navigationClass = NSClassFromString(@"T1TabbedAppNavigationViewController");
     if (!navigationClass) return;
     for (UIWindow* window in UIApplication.sharedApplication.windows) {
@@ -3722,7 +3719,6 @@ static UIScrollView* BHTFindScrollableView(UIView* view) {
 }
 
 - (void)scrollViewDidScroll:(UIScrollView*)scrollView {
-    BHTObserveGlassDockScroll(self, scrollView);
     if (self.updatingProfileMediaInsets && scrollView == self.collectionView) return;
     if (self.profileMediaKind && scrollView == self.collectionView) {
         SEL event = NSSelectorFromString(@"tfn_contentScrollViewDidScroll:animate:");

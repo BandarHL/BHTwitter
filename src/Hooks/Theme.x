@@ -9,7 +9,6 @@
 #import "Likes/BHTLikesTab.h"
 #import "CustomTabBar/BHTTabViewAppearance.h"
 #import "ThemeColor/BHTThemePresets.h"
-#import "Navigation/BHTLiquidGlassDesign.h"
 
 // MARK: - Custom accent color
 
@@ -476,7 +475,7 @@ static void BHTTrackThemedTabBarController(
 
 static BOOL shouldPinCollapsibleTabBar(
     T1TabBarViewController* controller) {
-    if (![BHTSettings boolForKey:@"no_tab_bar_hiding"] && ![BHTSettings boolForKey:@"liquid_glass_design"]) {
+    if (![BHTSettings boolForKey:@"no_tab_bar_hiding"]) {
         return NO;
     }
 
@@ -501,13 +500,11 @@ static BOOL shouldPinCollapsibleTabBar(
     BHTTrackThemedTabBarController(self);
     BHTApplyCurrentThemeToTabBarController(self, YES);
     BHTRefreshCurrentThemeTabItems(self);
-    BHTUpdateLiquidGlassTabBar(self);
 }
 
 - (void)viewDidLayoutSubviews {
     %orig;
     BHTApplyCurrentThemeToTabBarController(self, NO);
-    BHTUpdateLiquidGlassTabBar(self);
 }
 
 - (void)traitCollectionDidChange:
@@ -515,27 +512,22 @@ static BOOL shouldPinCollapsibleTabBar(
     %orig(previousTraits);
     BHTApplyCurrentThemeToTabBarController(self, YES);
     BHTRefreshCurrentThemeTabItems(self);
-    BHTUpdateLiquidGlassTabBar(self);
 }
 
 - (void)setSelectedTabIndex:(NSInteger)index {
     %orig(index);
-    BHTUpdateLiquidGlassTabBar(self);
 }
 
 - (void)_t1_updateBackground {
     %orig;
-    BHTUpdateLiquidGlassTabBar(self);
 }
 
 - (void)setTabBarOpacity:(double)opacity {
     %orig(opacity);
-    BHTUpdateLiquidGlassTabBar(self);
 }
 
 - (void)_t1_updateTabBarHidden {
     %orig;
-    BHTUpdateLiquidGlassTabBar(self);
 }
 
 // X 12.9 consults these capabilities before sending collapse-ratio updates.
@@ -594,17 +586,14 @@ static BOOL BHTShouldThemeTabItems(void) {
 
     %orig(animated);
     BHTRefreshTabViewAppearance(self);
-    BHTRefreshGlassDockForTabView(self);
 }
 
 - (void)setBadgeCount:(NSUInteger)count animated:(BOOL)animated {
     %orig(count, animated);
-    BHTRefreshGlassDockForTabView(self);
 }
 
 - (void)setHasUnreadContent:(BOOL)unread animated:(BOOL)animated {
     %orig(unread, animated);
-    BHTRefreshGlassDockForTabView(self);
 }
 
 - (void)layoutSubviews {

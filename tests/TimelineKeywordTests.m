@@ -138,12 +138,9 @@ int main(void) {
     @autoreleasepool {
         testTabViewAppearance();
         testSettingsEntryRoot();
-        testLiquidGlassPolicy();
-        testGlassDockRouting();
         testPostSurfaceThemePolicy();
     testComposeButtonVisibility();
         testLiveAudioBanner();
-        testLiquidGlassRestoration();
         testProfileMediaAndGrok();
         testHostCompatibility();
         testSwiftFieldMetadata();

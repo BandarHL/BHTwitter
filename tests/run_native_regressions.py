@@ -27,7 +27,6 @@ def main():
 #import "Likes/BHTLikesNavigationUtility.h"
 #import "Compatibility/BHTCompatibilityReporter.h"
 #import "Compatibility/BHTHostCompatibility.h"
-#import "Navigation/BHTLiquidGlassPolicy.h"
 #import "Timeline/BHTLiveAudioBanner.h"
 #import "Timeline/BHTTimelineModelRuntime.h"
 #import "Login/BHTWebSessionSecurity.h"
@@ -88,8 +87,6 @@ static BOOL AccountIsGenuinelyPremium(void) { return NO; }
     unit += section(media_source, "static CGFloat BHTMediaViewerCaptionWidth", "@interface BHTMediaPagerController")
     profile_source = (ROOT / "src/Hooks/Profile.x").read_text(encoding="utf8")
     unit += section(profile_source, "static NSArray* BHTProfileMainEntriesWithPhotosFirst", "// Keep the profile's native")
-    unit += (ROOT / "tests/LiquidGlassPolicyTests.m").read_text(encoding="utf8")
-    unit += (ROOT / "tests/GlassDockRoutingTests.m").read_text(encoding="utf8")
     surface_source = (ROOT / "src/ThemeColor/BHTPostSurfaceTheme.m").read_text(encoding="utf8")
     unit += (ROOT / "tests/PostSurfaceThemeFixture.m").read_text(encoding="utf8")
     unit += "\n#define BHTIsSupportedHost BHTTestSurfaceSupportedHost\n"
@@ -97,11 +94,6 @@ static BOOL AccountIsGenuinelyPremium(void) { return NO; }
     unit += "\n#undef BHTIsSupportedHost\n"
     unit += (ROOT / "tests/PostSurfaceThemeTests.m").read_text(encoding="utf8")
     unit += (ROOT / "tests/LiveAudioBannerTests.m").read_text(encoding="utf8")
-    glass_source = (ROOT / "src/Navigation/BHTLiquidGlassDesign.m").read_text(encoding="utf8")
-    unit += section(glass_source, "@interface BHTGlassSavedView", "@interface BHTGlassChromeState")
-    unit += (ROOT / "tests/LiquidGlassRestorationFixture.m").read_text(encoding="utf8")
-    unit += section(glass_source, "static void BHTGlassClearView(", "BOOL BHTGlassDockUsesOverlayLayout(")
-    unit += (ROOT / "tests/LiquidGlassRestorationTests.m").read_text(encoding="utf8")
     unit += (ROOT / "tests/ComposeButtonVisibilityFixture.m").read_text(encoding="utf8")
     compose_source = (ROOT / "src/Navigation/BHTComposeButtonVisibility.m").read_text(encoding="utf8")
     unit += section(compose_source, "@interface BHTComposeVisibilityState", "NSDictionary* BHTComposeButtonVisibilityDiagnostics(")
@@ -136,7 +128,6 @@ static BOOL AccountIsGenuinelyPremium(void) { return NO; }
                         str(ROOT / "src/Timeline/BHTLiveAudioBanner.m"),
                         str(ROOT / "src/Timeline/BHTTimelineModelRuntime.m"),
                         str(ROOT / "src/Compatibility/BHTHostCompatibility.m"),
-                        str(ROOT / "src/Navigation/BHTLiquidGlassPolicy.m"),
                         str(ROOT / "src/Likes/BHTLikesNavigationUtility.m"),
                         str(ROOT / "src/Login/BHTWebSessionSecurity.m"),
                         str(ROOT / "src/Login/BHTWebSessionVault.m"),

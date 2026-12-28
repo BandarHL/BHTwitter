@@ -1,7 +1,5 @@
 #import "Compatibility/BHTHostCompatibility.h"
 #import "Compatibility/BHTCompatibilityReporter.h"
-#import "Navigation/BHTGlassNavigation.h"
-#import "Navigation/BHTLiquidGlassDesign.h"
 #import "Navigation/BHTComposeButtonVisibility.h"
 #import "Settings/BHTSettingsEntry.h"
 #import "Core/BHTManager.h"
@@ -1660,8 +1658,6 @@ static NSArray* BHTRuntimeProbes(void) {
         BHTProbe(@"settings", @"T1GenericSettingsViewController", @"viewWillAppear:", NO),
         BHTProbe(@"settings", @"XSettings.SettingsListViewController", @"viewWillAppear:", NO),
         BHTProbe(@"settings", @"T1TwitterSwift.SettingsChromeViewController", @"viewDidLoad", NO),
-        BHTProbe(@"glassNavigation", @"T1TwitterSwift.XTabbedAppNavigationViewController", @"viewDidAppear:", NO),
-        BHTProbe(@"glassNavigation", @"XNavigation.TabBarController", @"viewDidLoad", NO),
         BHTProbe(@"settings", @"TFSFeatureSwitches", @"boolForKey:", NO),
         BHTProbe(@"settings", @"TFSInstrumentedFeatureSwitches", @"boolForKey:", NO),
 
@@ -1869,8 +1865,7 @@ static NSURL* BHTWriteCompatibilityReportNow(
             @"version": BHTTargetAppVersion,
             @"build": BHTTargetAppBuild,
             @"supportedHost": @(BHTIsSupportedHost()),
-            @"navigationPreference": [BHTSettings boolForKey:@"liquid_glass_design"] ? @"neofreebird_glass_dock" :
-                ([BHTSettings boolForKey:@"classic_navigation"] ? @"classic_native" : @"native_system"),
+            @"navigationPreference": [BHTSettings boolForKey:@"classic_navigation"] ? @"classic_native" : @"native_system",
             @"unavailablePreferences": @[@"voice_creation_enabled", @"no_voice_messages", @"old_compose_bar", @"dm_reply_later_enabled"],
             @"trendSidebarPolicy": @"bounded_navigation_owner_discovery"
         },
@@ -1900,10 +1895,8 @@ static NSURL* BHTWriteCompatibilityReportNow(
         },
         @"navigationEntryClasses": BHTNavigationEntryClassSnapshot(),
         @"navigationMethods": BHTNavigationMethodSnapshot(),
-        @"glassNavigationRuntime": BHTGlassNavigationDiagnosticSnapshot(),
         @"settingsEntryRuntime": BHTSettingsEntryDiagnosticSnapshot(),
         @"modernSettingsEntryRuntime": BHTModernSettingsEntryDiagnosticSnapshot(),
-        @"liquidGlassDesignRuntime": BHTLiquidGlassDesignDiagnosticSnapshot(),
         @"composeButtonVisibilityRuntime": BHTComposeButtonVisibilityDiagnostics(),
         @"postSurfaceThemeRuntime": BHTPostSurfaceThemeDiagnostics(),
         @"liveAudioBannerRuntime": BHTLiveAudioBannerDiagnostics(),

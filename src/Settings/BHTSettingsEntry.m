@@ -213,5 +213,5 @@ NSDictionary* BHTModernSettingsEntryDiagnosticSnapshot(void) {
     }
     return @{@"callbacksByClass": [BHTModernSettingsEntryCallbacks copy] ?: @{},
              @"installs": @(BHTModernSettingsEntryInstallCount), @"opens": @(BHTModernSettingsEntryOpenCount),
-             @"entries": entries, @"dependsOnGlassNavigation": @NO, @"capturesScreenText": @NO};
+             @"entries": entries, @"capturesScreenText": @NO};
 }

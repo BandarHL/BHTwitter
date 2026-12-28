@@ -1,8 +1,8 @@
 #import "BHTHostCompatibility.h"
 #include <string.h>
 
-NSString* const BHTTargetAppVersion = @"12.40.1";
-NSString* const BHTTargetAppBuild = @"1";
+NSString* const BHTTargetAppVersion = @"12.55";
+NSString* const BHTTargetAppBuild = @"55";
 
 BOOL BHTHostVersionIsSupported(NSString* version, NSString* build) {
     return [version isKindOfClass:NSString.class] &&

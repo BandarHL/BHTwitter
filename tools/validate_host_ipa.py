@@ -116,7 +116,7 @@ def validate_ipa(path):
         info = plistlib.loads(archive.read(plists[0]))
         if info.get('CFBundleShortVersionString') != expected['BHTTargetAppVersion'] or \
                 str(info.get('CFBundleVersion')) != expected['BHTTargetAppBuild']:
-            raise HostContractError('This port requires X 12.40.1 build 1')
+            raise HostContractError('This port requires X 12.55 build 55')
         if info.get('CFBundleIdentifier') != 'com.atebits.Tweetie2':
             raise HostContractError('Expected the original X bundle before packaging')
         prefix = plists[0].removesuffix('Info.plist')
